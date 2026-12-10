@@ -14,3 +14,4 @@ add_executable(PA1_Uno_Turn_Order
 )
 
 add_subdirectory("Text Based RPG")
+add_subdirectory("Six Degrees of SDSU")
