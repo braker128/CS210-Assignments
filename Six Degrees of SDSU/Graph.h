@@ -27,10 +27,10 @@ public:
         for (int i = 0; i < capacity_; i++) {
             Node<int>* current = adj_[i];
             while (current != nullptr) {
+                Node<int>* next = current->next;
                 delete current->data;
                 delete current;
 
-                Node<int>* next = current->next;
                 current = next;
             }
         }
@@ -84,7 +84,16 @@ public:
 
     // TODO 5: how many neighbors does v have?
     int degree(int v) const {
-        return 0;
+        if (v >= numVertices_ || v < 0) {return -1;}
+
+        int count = 0;
+        Node<int>* current = adj_[v];
+        while (current != nullptr) {
+            current = current->next;
+            count++;
+        }
+
+        return count;
     }
 
     // The first node in v's chain. Walk it with ->next. GIVEN.
