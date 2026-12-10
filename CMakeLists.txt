@@ -10,7 +10,7 @@ add_executable(Assignment_3
 )
 
 add_executable(PA1_Uno_Turn_Order
-        "PA1 Uno Turn Order/main.cpp"
+        "Uno Turn Order/main.cpp"
 )
 
 add_subdirectory("Text Based RPG")
