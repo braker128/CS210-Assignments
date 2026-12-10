@@ -48,6 +48,14 @@ public:
 
     // TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
+        if (a >= numVertices_ || a < 0) {return false;}
+
+        Node<int>* current = adj_[a];
+        while (current != nullptr) {
+            if (*current->data == b) {return true;}
+            current = current->next;
+        }
+
         return false;
     }
 
@@ -57,7 +65,21 @@ public:
     //   - Otherwise put b at the FRONT of a's chain, put a at the FRONT of b's chain,
     //     count the edge once, and return true.
     bool addEdge(int a, int b) {
-        return false;
+        if ((a < 0 || a >= numVertices_) || (b < 0 || b >= numVertices_) || a == b || hasEdge(a, b)) {return false;}
+
+        int* pointerB = new int(b);
+        Node<int>* nodeB = new Node(pointerB);
+        nodeB->next = adj_[a];
+        adj_[a] = nodeB;
+
+        int* pointerA = new int(a);
+        Node<int>* nodeA = new Node(pointerA);
+        nodeA->next = adj_[b];
+        adj_[b] = nodeA;
+
+        numEdges_++;
+
+        return true;
     }
 
     // TODO 5: how many neighbors does v have?
