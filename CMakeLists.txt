@@ -3,10 +3,10 @@ project(CS210_Assignments)
 
 set(CMAKE_CXX_STANDARD 20)
 
-include_directories("Assignment 3")
+include_directories("Linked List")
 
 add_executable(Assignment_3
-        "Assignment 3/main.cpp"
+        "Linked List/main.cpp"
 )
 
 add_executable(PA1_Uno_Turn_Order
