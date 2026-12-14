@@ -1,6 +1,8 @@
 #include "Network.h"
 #include <iostream>
 
+using namespace std;
+
 // ===================== GIVEN HELPERS (do not change) =====================
 
 // Reads the next line that is not blank.
@@ -53,31 +55,92 @@ int Network::indexOf(const std::string& name) const {
 // TODO 6: make people_ an array of MAX_PEOPLE pointers, all nullptr.
 // graph_ needs room for MAX_PEOPLE vertices.
 Network::Network() : people_(nullptr), graph_(MAX_PEOPLE) {
+    people_ = new Person*[MAX_PEOPLE]();
 }
 
 // TODO 7: free every Person and the people_ array.
 // (graph_ and index_ clean up after themselves.)
 Network::~Network() {
+    for (int i = 0; i < MAX_PEOPLE; i++) {
+        delete people_[i];
+    }
+
+    delete[] people_;
 }
 
 // TODO 8: open the network file and build the network.
 //   The file has two kinds of lines:
 //     PERSON <name> <bio>     name is one word. bio is the rest of the line.
 //     FRIENDS <name> <name>
-//   - If the file will not open, print exactly:
+//   X If the file will not open, print exactly:
 //       Error: could not open file <fileName>
-//   - For PERSON: if the name is already in the network, print exactly:
+//   X For PERSON: if the name is already in the network, print exactly:
 //       Error: <name> is listed twice.
 //     Otherwise add a vertex, make the Person, and store name -> vertex in index_.
-//   - For FRIENDS: if either name is not in the network, print exactly:
+//   X For FRIENDS: if either name is not in the network, print exactly:
 //       Error: <name> is not in the network.
-//     If the friendship is to yourself or is listed twice, print exactly:
+//   X If the friendship is to yourself or is listed twice, print exactly:
 //       Error: bad friendship <name> <name>.
-//   - Any other line: print exactly:
+//   X Any other line: print exactly:
 //       Error: unknown line: <line>
-//   - Return false right after printing any error. Return true at the end.
+//   X Return false right after printing any error. Return true at the end.
 bool Network::load(const std::string& fileName) {
-    return false;
+    ifstream in(fileName);
+    string line;
+    string keyword;
+    string rest;
+
+    string name;
+    string bio;
+
+    string friend1;
+    string friend2;
+
+    if (!in.is_open()) {
+        cout << "Error: could not open file " << fileName << endl;
+        return false;
+    }
+
+    while (nextLine(in, line)) {
+        splitFirst(line, keyword, rest);
+        if (keyword == "PERSON") {
+            splitFirst(rest, name, bio);
+            if (indexOf(name) != -1) {
+                cout << "Error: "<< name <<" is listed twice." << endl;
+                return false;
+            } else {
+                int v = graph_.addVertex();
+                people_[v] = new Person(name, bio);
+                index_[name] = v;
+            }
+        }
+
+        else if (keyword == "FRIENDS") {
+            splitFirst(rest, friend1, friend2);
+            int f1 = indexOf(friend1);
+            int f2 = indexOf(friend2);
+
+            if (f1 == -1) {
+                cout << "Error: "<< friend1 <<" is not in the network." << endl;
+                return false;
+            }
+            if (f2 == -1) {
+                cout << "Error: "<< friend2 <<" is not in the network." << endl;
+                return false;
+            }
+            if (!graph_.addEdge(f1, f2)) {
+                cout << "Error: bad friendship " << friend1 << " " << friend2 << "." << endl;
+                return false;
+            }
+        }
+        
+        else {
+            cout << "Error: unknown line: " << line << endl;
+            return false;
+        }
+    }
+
+    return true;
 }
 
 // ===================== SEARCHING =====================
