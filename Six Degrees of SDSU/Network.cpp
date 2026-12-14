@@ -1,4 +1,6 @@
 #include "Network.h"
+
+#include <algorithm>
 #include <iostream>
 
 using namespace std;
@@ -92,7 +94,6 @@ bool Network::load(const std::string& fileName) {
 
     string name;
     string bio;
-
     string friend1;
     string friend2;
 
@@ -108,11 +109,10 @@ bool Network::load(const std::string& fileName) {
             if (indexOf(name) != -1) {
                 cout << "Error: "<< name <<" is listed twice." << endl;
                 return false;
-            } else {
+            }
                 int v = graph_.addVertex();
                 people_[v] = new Person(name, bio);
                 index_[name] = v;
-            }
         }
 
         else if (keyword == "FRIENDS") {
@@ -133,7 +133,7 @@ bool Network::load(const std::string& fileName) {
                 return false;
             }
         }
-        
+
         else {
             cout << "Error: unknown line: " << line << endl;
             return false;
@@ -152,7 +152,36 @@ bool Network::load(const std::string& fileName) {
 //   - Use Queue<int>. enqueue(new int(v)). Every pointer you dequeue, you delete.
 //   - Visit neighbors in the order neighbors() gives them.
 void Network::bfs(int start, int* parent, int* dist) const {
-}
+    for (int v = 0; v < graph_.numVertices(); v++) {
+        dist[v] = -1;
+        parent[v] = -1;
+    }
+
+        dist[start] = 0;
+
+        Queue<int> q;
+        q.enqueue(new int(start));
+
+        while (!q.isEmpty()) {
+            int* pointer = q.dequeue();
+            int current = *pointer;
+            delete pointer;
+
+            Node<int>* cur = graph_.neighbors(current);
+            while (cur != nullptr) {
+                int n = *((cur->data));
+                cur = cur->next;
+
+                if (dist[n] == -1) {
+                    dist[n] = dist[current] + 1;
+                    parent[n] = current;
+                    q.enqueue(new int(n));
+                }
+            }
+
+        }
+
+    }
 
 // TODO 10: print how a and b are connected.
 //   - If a name is not in the network, print exactly (check a first):
