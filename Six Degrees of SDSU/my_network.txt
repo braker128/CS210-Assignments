@@ -1,1 +1,43 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Jelly Novice adventurer with a positive attitude
+PERSON Peanut Magical rabbit with a magical wand
+PERSON Thomas Helpful, honest villager
+PERSON Wolf Hungry for its next meal
+PERSON Jamey Young child of the village
+PERSON Melody Sweet villager and Thomas's wife
+PERSON Tabby Neighborhood tabby cat
+PERSON Liam Seasoned archer and his adventuring party's leader
+PERSON Skyler Self-taught magician of Liam's party
+PERSON Grayson Noble, thoroughly trained tank of Liam's party
+PERSON Tom Wild cat scouring anywhere, even the forest, for food
+PERSON Jerry Small mouse trying to survive the village animals
+PERSON Eunji Runs the village coffee shop and manages the tavern
+PERSON Holly Runs a local hospital, caring for the sick and wounded
+PERSON Sammy Angler of the village, often bringing fish to share
+
+FRIENDS Jelly Peanut
+FRIENDS Jelly Skyler
+FRIENDS Jelly Liam
+
+FRIENDS Thomas Jamey
+FRIENDS Melody Jamey
+FRIENDS Thomas Melody
+FRIENDS Thomas Tabby
+FRIENDS Jamey Tabby
+FRIENDS Melody Tabby
+
+FRIENDS Eunji Melody
+FRIENDS Thomas Sammy
+FRIENDS Thomas Eunji
+
+FRIENDS Holly Grayson
+FRIENDS Holly Skyler
+FRIENDS Holly Liam
+FRIENDS Holly Tom
+
+FRIENDS Jerry Peanut
+
+FRIENDS Liam Skyler
+FRIENDS Liam Grayson
+FRIENDS Skyler Grayson
+
+FRIENDS Wolf Tom
