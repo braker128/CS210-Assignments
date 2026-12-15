@@ -184,9 +184,9 @@ void Network::bfs(int start, int* parent, int* dist) const {
     }
 
 // TODO 10: print how a and b are connected.
-//   - If a name is not in the network, print exactly (check a first):
+//   X If a name is not in the network, print exactly (check a first):
 //       Error: <name> is not in the network.
-//   - If a and b are the same person, print exactly:
+//   X If a and b are the same person, print exactly:
 //       That is the same person.
 //   - If there is no path, print exactly:
 //       <a> and <b> are not connected.
@@ -195,6 +195,55 @@ void Network::bfs(int start, int* parent, int* dist) const {
 //       Path: <a> -> <name> -> ... -> <b>
 //   Hint: parent[] walks the path BACKWARD, from b to a.
 void Network::degreesOfSeparation(const std::string& a, const std::string& b) const {
+    int aIndexOf = indexOf(a);
+    int bIndexOf = indexOf(b);
+
+    if (aIndexOf == -1) {
+        cout << "Error: "<< a <<" is not in the network." << endl;
+        return;
+    }
+    if (bIndexOf == -1) {
+        cout << "Error: "<< b <<" is not in the network." << endl;
+        return;
+    }
+    if (a == b) {
+        cout << "That is the same person." << endl;
+        return;
+    }
+
+    int n = graph_.numVertices();
+    int* parent = new int[n];
+    int* dist = new int[n];
+    bfs(aIndexOf, parent, dist);
+    if (dist[bIndexOf] == -1) {
+        cout << a << " and " << b << " are not connected." << endl;
+        delete[] parent;
+        delete[] dist;
+        return;
+    }
+
+    int* path = new int[dist[bIndexOf] + 1];
+
+    cout << "Degrees of separation: " << dist[bIndexOf] << endl;
+
+    int d = dist[bIndexOf];
+    int v = bIndexOf;
+
+    for (int i = d; i >= 0; i--) {
+        path[i] = v;
+        v = parent[v];
+    }
+
+    cout << "Path: ";
+    for (int i = 0; i <= d; i++) {
+        cout << people_[path[i]]->getName();
+        if (i < d) {cout << " -> ";}
+    }
+    cout << endl;
+
+    delete[] path;
+    delete[] parent;
+    delete[] dist;
 }
 
 // TODO 11: suggest new friends for name: friends of friends who are not
