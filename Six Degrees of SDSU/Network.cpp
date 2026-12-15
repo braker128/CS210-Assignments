@@ -247,7 +247,7 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
 }
 
 // TODO 11: suggest new friends for name: friends of friends who are not
-// already friends with name, and are not name.
+//  already friends with name, and are not name.
 //   - If name is not in the network, print exactly:
 //       Error: <name> is not in the network.
 //   - Otherwise print:
@@ -258,6 +258,45 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
 //     If there are none, print:
 //         (none)
 void Network::suggestFriends(const std::string& name) const {
+    int personIndex = indexOf(name);
+    if (personIndex == -1) {
+        cout << "Error: "<< name <<" is not in the network." << endl;
+        return;
+    }
+
+    int numPeople = graph_.numVertices();
+    int* mutualCount = new int[numPeople]();
+
+    Node<int>* friendNode = graph_.neighbors(personIndex);
+    while (friendNode != nullptr) {
+        int friendIndex = *(friendNode->data);
+
+        Node<int>* fofNode = graph_.neighbors(friendIndex);
+        while (fofNode != nullptr) {
+            int candidateIndex = *(fofNode->data);
+            mutualCount[candidateIndex]++;
+            fofNode = fofNode->next;
+        }
+
+        friendNode = friendNode->next;
+    }
+
+    cout << "Friend suggestions for " << name << ":" << endl;
+    int suggestionCount = 0;
+    for (int candidateIndex = 0; candidateIndex < numPeople; candidateIndex++) {
+        if (candidateIndex == personIndex) continue;
+        if (graph_.hasEdge(personIndex, candidateIndex)) continue;
+        if (mutualCount[candidateIndex] > 0) {
+            cout << "  " << people_[candidateIndex]->getName()
+                 << " (" << mutualCount[candidateIndex] << " mutual)" << endl;
+            suggestionCount++;
+        }
+    }
+    if (suggestionCount == 0) {
+        cout << "  (none)" << endl;
+    }
+
+    delete[] mutualCount;
 }
 
 // ===================== GROUPS =====================
