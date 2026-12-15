@@ -1,0 +1,69 @@
+## Reflection Questions
+1. The [] trap. `indexOf` uses `count` and `at`. Say someone changed it to `return index_ [name]`;.
+   What would your program do when a user types a name that is not in the network? Be specific
+   about what happens to `index_`.
+
+
+2. Two shortest paths. Kai and Nia have two different shortest paths in the sample network.
+   Which one does your program print? Explain why, using what you know about `addEdge` and
+   BFS.
+
+
+3. BFS or DFS. Why does degrees of separation use BFS and not DFS? Describe a network
+   where DFS would print a longer path.
+
+
+4. Big O. With V people and E friendships, what is the Big O of one call to `degreesOfSeparation`?
+   Your `load` looks up two names in `index_` for every `FRIENDS` line. With P people and F friend-
+   ships, what is the Big O of `load` on average? What would it be if every name landed in the
+   same bucket?
+
+
+5. Double pointers. `adj_` is a `Node<int>**`. In PA2, `choices_` was a `Scene<T>**`. What is
+   the same about them, and what is different? Why is `adj_` sized to `capacity_` and not to the
+   number of friendships?   
+
+
+6. Your network. Describe your network in two or three sentences. Run all three questions
+   on it. What did the program tell you that you did not expect?
+
+
+### Hash Report
+
+#### Sample Network:
+Names: 17
+Buckets: 29
+Load factor: 0.586207
+Bucket 2: ## Dani Ivan
+Bucket 5: ## Ben Eli
+Bucket 6: # Gus
+Bucket 7: # Omar
+Bucket 11: # Kai
+Bucket 15: ## Hana Priya
+Bucket 16: ### Fatima Jade Nia
+Bucket 17: ## Ava Milo
+Bucket 21: # Luz
+Bucket 26: # Cruz
+Bucket 27: # Quinn
+Longest chain: 3
+#### My Network:
+Names: 15
+Buckets: 29
+Load factor: 0.517241
+Bucket 0: # Skyler
+Bucket 2: # Tabby
+Bucket 5: # Holly
+Bucket 7: # Liam
+Bucket 8: ### Peanut Melody Grayson
+Bucket 9: # Tom
+Bucket 12: # Sammy
+Bucket 14: # Thomas
+Bucket 15: # Wolf
+Bucket 18: # Eunji
+Bucket 19: # Jelly
+Bucket 21: # Jamey
+Bucket 24: # Jerry
+Longest chain: 3
+#### Rehashing
+It took 15 more names to rehash (30 total names). Before, the bucket count was 29 and the load factor was 1. After, the bucket count was 59 and the load factor was 0.508475.
+...Explain what happened in your own words, using the word rehashing.
