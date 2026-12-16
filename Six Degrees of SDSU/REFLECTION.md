@@ -3,7 +3,9 @@
    What would your program do when a user types a name that is not in the network? Be specific
    about what happens to `index_`.
 
-
+`indexOf` is const and `[]` is not const, so it doesn't even compile. Though, if it did, looking up a missing
+name would insert it into `index_` with a value of 0 and would return 0 as well. Therefore, typos would add
+new empty keys to `index_` rather than erroring that they aren't in the network, increasing its size and load factor.
 
 2. Two shortest paths. Kai and Nia have two different shortest paths in the sample network.
    Which one does your program print? Explain why, using what you know about `addEdge` and
