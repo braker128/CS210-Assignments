@@ -7,6 +7,7 @@
 name would insert it into `index_` with a value of 0 and would return 0 as well. Therefore, typos would add
 new empty keys to `index_` rather than erroring that they aren't in the network, increasing its size and load factor.
 
+
 2. Two shortest paths. Kai and Nia have two different shortest paths in the sample network.
    Which one does your program print? Explain why, using what you know about `addEdge` and
    BFS.
@@ -15,6 +16,7 @@ My program prints `Path: Kai -> Luz -> Milo -> Nia`. This is because addEdge pla
 and `FRIENDS Jade Kai` comes before `FRIENDS Kai Luz`, so because Luz is added last, Luz becomes first in Kai's neighbor list. BFS visits neighbors
 in list order, so Luz queues first and reaches Milo first, setting `parent[Milo] = Luz`. When Jade gets to Milo, Milo already has
 a distance, so Milo is skipped. Tracing parent back from Nia gives that printed path.
+
 
 3. BFS or DFS. Why does degrees of separation use BFS and not DFS? Describe a network
    where DFS would print a longer path.
@@ -46,9 +48,16 @@ and FRIENDS lines are two O(1) calls on average with addEdge too. If every name 
 person would be in it, so lookups or inserts would be O(P), making total costs O(P^2) for people and O(P * F) 
 for friends. Load would total O(P^2 + P * F).
 
+
 5. Double pointers. `adj_` is a `Node<int>**`. In PA2, `choices_` was a `Scene<T>**`. What is
    the same about them, and what is different? Why is `adj_` sized to `capacity_` and not to the
    number of friendships?   
+
+They are pointer arrays and need cleanup on both the slots and the array for their destructors. In PA2, `choices_`
+indexes held a pointer to one scene whereas in PA3, `adj_` is the head of a linked list of `Node<int>`'s, which holds
+all of a person's friends. Slots can also be `nullptr` in which that person has no friends.
+`adj_` is sized to `capacity_` rather than the number of friendships because each index of `adj_` holds an individual 
+person's friends list and friendships add to those lists rather than creating new indexes.
 
 
 6. Your network. Describe your network in two or three sentences. Run all three questions
