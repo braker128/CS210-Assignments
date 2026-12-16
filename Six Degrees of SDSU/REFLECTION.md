@@ -37,6 +37,14 @@ BFS would find the `A->D` relationship on the first path as it checks all of A's
    ships, what is the Big O of `load` on average? What would it be if every name landed in the
    same bucket?
 
+The Big O of one call to `degreesOfSeparation` is O(V + E) because the name lookup is on average O(1) and the
+dist and parent arrays are O(V). BFS visits each person once and checks friendships which is O(V + E) and
+walking back parent is at most O(V).
+
+With P people and F friendships, the Big O of `load` on average is O(F + P). A person insert is O(1) on average
+and FRIENDS lines are two O(1) calls on average with addEdge too. If every name landed in the same bucket, every
+person would be in it, so lookups or inserts would be O(P), making total costs O(P^2) for people and O(P * F) 
+for friends. Load would total O(P^2 + P * F).
 
 5. Double pointers. `adj_` is a `Node<int>**`. In PA2, `choices_` was a `Scene<T>**`. What is
    the same about them, and what is different? Why is `adj_` sized to `capacity_` and not to the
