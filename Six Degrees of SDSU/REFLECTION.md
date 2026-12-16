@@ -115,4 +115,7 @@ Bucket 24: # Jerry
 Longest chain: 3
 #### Rehashing
 It took 15 more names to rehash (30 total names). Before, the bucket count was 29 and the load factor was 1. After, the bucket count was 59 and the load factor was 0.508475.
-...Explain what happened in your own words, using the word rehashing.
+
+At 29 names, the load factor reached a maximum of 1. Adding the 30th name would raise the load factor higher than its 
+maximum, requiring the table to do rehashing. It then raised the bucket count from 29 to 59 and rehashed the names to new 
+buckets, dropping the load factor to about 0.5, meaning the lookups will continue to average about O(1).
