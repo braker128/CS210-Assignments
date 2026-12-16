@@ -1,13 +1,18 @@
 ## Reflection Questions
-1. The [] trap. `indexOf` uses `count` and `at`. Say someone changed it to `return index_ [name]`;.
+1. The [] trap. `indexOf` uses `count` and `at`. Say someone changed it to `return index_[name]`;.
    What would your program do when a user types a name that is not in the network? Be specific
    about what happens to `index_`.
+
 
 
 2. Two shortest paths. Kai and Nia have two different shortest paths in the sample network.
    Which one does your program print? Explain why, using what you know about `addEdge` and
    BFS.
 
+My program prints `Path: Kai -> Luz -> Milo -> Nia`. This is because addEdge places new friends at the front of their neighbor list 
+and `FRIENDS Jade Kai` comes before `FRIENDS Kai Luz`, so because Luz is added last, Luz becomes first in Kai's neighbor list. BFS visits neighbors
+in list order, so Luz queues first and reaches Milo first, setting `parent[Milo] = Luz`. When Jade gets to Milo, Milo already has
+a distance, so Milo is skipped. Tracing parent back from Nia gives that printed path.
 
 3. BFS or DFS. Why does degrees of separation use BFS and not DFS? Describe a network
    where DFS would print a longer path.
@@ -26,6 +31,19 @@
 
 6. Your network. Describe your network in two or three sentences. Run all three questions
    on it. What did the program tell you that you did not expect?
+
+My network is a small fantasy village with villagers and a party of adventurers. Holly operates a hospital and sees the adventurers 
+as well as Tom the cat. Eunji runs a small coffee shop and only knows a small few of the villagers.
+
+Degrees of separation: Jerry and Wolf ended up 6 degrees apart from each other (Jerry -> Peanut -> Jelly -> Liam -> Holly -> Tom -> Wolf).
+Friend suggestions: Jelly is suggested to be friends with Grayson and Holly (2 mutuals each) and with Jerry (1 mutual).
+Friend groups: 2.
+Group 1 (9): Jelly, Peanut, Wolf, Liam, Skyler, Grayson, Tom, Jerry, Holly
+Group 2 (6): Thomas, Jamey, Melody, Tabby, Eunji, Sammy
+
+I didn't expect that Jelly would have been suggested to be friends with Jerry; as I made the friends and connections,
+I forgot that Jerry and Peanut were also friends. It also surprised me that there were 6 degrees of separation in a total group
+of only 15 people.
 
 
 ### Hash Report
