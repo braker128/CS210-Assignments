@@ -17,6 +17,18 @@ a distance, so Milo is skipped. Tracing parent back from Nia gives that printed 
 3. BFS or DFS. Why does degrees of separation use BFS and not DFS? Describe a network
    where DFS would print a longer path.
 
+Degrees of separation uses BFS instead of DFS because BFS checks each level of friendship, always returning
+the shortest path the first time it reaches someone. DFS follows each path as deeply as it can before going back,
+so the first path could be a very long path to reach that person.
+
+FRIENDS A D
+FRIENDS A B
+FRIENDS B C
+FRIENDS C D
+
+In this network, DFS's first path would go `A->B->C->D` even though A and D are friends and could directly go `A->D`.
+BFS would find the `A->D` relationship on the first path as it checks all of A's friends before going deeper.
+
 
 4. Big O. With V people and E friendships, what is the Big O of one call to `degreesOfSeparation`?
    Your `load` looks up two names in `index_` for every `FRIENDS` line. With P people and F friend-
